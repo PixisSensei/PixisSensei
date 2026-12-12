@@ -2,7 +2,7 @@
 
 **Computer Engineering student** at Brussels School of Engineering (ULB) · **Founder** of [Academic Weapon](https://academicweapon.dev) · **CEO & Co-founder** of [Wavydream](https://wavydream.com)
 
-I design and ship production software end to end: data model, security, AI features, payments, deployment. I measure what I ship, and every bug I fix becomes a test that replays it.
+I design and ship production software end to end, on the web and on mobile: data model, security, AI features, payments, deployment, store publication. I measure what I ship, and every bug I fix becomes a test that replays it.
 
 *Open to internships and student positions in AI, Data Science, and Finance.*
 
@@ -52,6 +52,29 @@ I design and ship production software end to end: data model, security, AI featu
 
 ---
 
+## Aide & Conseil · [App Store](https://apps.apple.com/be/app/aide-conseil/id6817137175) · [Google Play](https://play.google.com/store/apps/details?id=be.aideconseil.app)
+
+**A private community app for a Belgian non-profit, live on the App Store and Google Play.** About thirty members use it to help each other: a forum, a member directory, realtime private messages, events with polls, and the association's secret governance votes, in French, English and Dutch. A client project delivered through Wavydream: I was the sole developer, from the specification to both stores in four months.
+
+![Five screens of the app: the feed, a post with its replies, a banquet with its menu poll, an admission vote and a member profile](aide-conseil/images/screens-light.png)
+
+**What's technically interesting**
+
+- **Security enforced by the database.** The anon key ships inside the app binary, so Postgres decides what anyone can read: all 40 tables are under Row-Level Security, with 133 policies. Private messages have no administrator override, and their files live in a bucket that only the conversation's participants can read.
+- **A secret ballot by construction.** A ballot row is readable only by its voter, with no admin exception, and counts come from a `security definer` function that returns totals. No query can say who voted what. Thresholds count the whole membership, and `pg_cron` opens admission votes the day after each banquet.
+- **Realtime messaging, chosen by measurement.** Broadcast from a database trigger (p50 60 ms, p95 304 ms) rather than Postgres Changes (334 ms, 572 ms). The stored message and the realtime event come from the same write, so a recipient can never see a message that failed to save.
+- **Store rules as engineering constraints.** Reporting, blocking and charter acceptance for App Review 1.2, with blocking enforced by a restrictive RLS policy. Account deletion runs in an Edge Function that only deletes the verified caller. Dues are paid outside the app under rule 3.1.3, and the database refuses members any amount. Push notifications say who wrote, never what.
+- **A launch-night fix.** iPhones and mail scanners prefetched one-time sign-in links and spent the token before the member tapped. Links now open a page that spends nothing on load and exchanges the token once, on tap.
+- **On-demand translation** through DeepL in an Edge Function that reads the source with the caller's own token, so it can't leak what their policies hide, and caches results in a table only the function can read.
+
+**Quality:** strict TypeScript, 766 unit and component tests in CI, and an RLS suite of 254 cases that signs in as each role against the real project before every release. 67 SQL migrations, 57 triggers, 7 `pg_cron` jobs and 11 architecture decision records. iOS builds run in the cloud with EAS, from a Windows machine.
+
+`React Native` `Expo` `TypeScript` `PostgreSQL` `Supabase` `Realtime` `Edge Functions (Deno)` `Expo Push` `Stripe` `DeepL` `Cloudflare Workers` `EAS` `Jest` `GitHub Actions`
+
+*Private client codebase. Architecture, design and the full case study in [aide-conseil](https://github.com/PixisSensei/PixisSensei/tree/main/aide-conseil).*
+
+---
+
 ## Also
 
 - **AI workshops.** I design and run hands-on workshops that teach students to study with AI: source-grounded prompting, active recall and spaced repetition, with live polls and exercises on their own course material.
@@ -87,6 +110,13 @@ I design and ship production software end to end: data model, security, AI featu
 ![Google Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat&logo=googlegemini&logoColor=white)
 ![pgvector](https://img.shields.io/badge/pgvector-4169E1?style=flat&logo=postgresql&logoColor=white)
 
+**Mobile**
+
+![React Native](https://img.shields.io/badge/React%20Native-20232A?style=flat&logo=react&logoColor=61DAFB)
+![Expo](https://img.shields.io/badge/Expo-000020?style=flat&logo=expo&logoColor=white)
+![iOS](https://img.shields.io/badge/iOS-000000?style=flat&logo=apple&logoColor=white)
+![Android](https://img.shields.io/badge/Android-34A853?style=flat&logo=android&logoColor=white)
+
 **Web & Cloud**
 
 ![React](https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black)
@@ -97,6 +127,7 @@ I design and ship production software end to end: data model, security, AI featu
 ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat&logo=firebase&logoColor=black)
 ![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=flat&logo=stripe&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-F38020?style=flat&logo=cloudflareworkers&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat&logo=githubactions&logoColor=white)
 
 ## Connect
